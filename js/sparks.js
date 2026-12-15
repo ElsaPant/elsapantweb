@@ -81,8 +81,12 @@
    }
  }
  sync()
- toggle.onclick=()=>{
-   enabled=!playing||music.paused||failed
+ let wasPlaying
+ toggle.addEventListener('pointerdown',()=>{wasPlaying=playing&&!music.paused})
+ toggle.addEventListener('pointercancel',()=>{wasPlaying=undefined})
+ toggle.onclick=event=>{
+   enabled=failed||!(event.detail && wasPlaying!==undefined ? wasPlaying : playing&&!music.paused)
+   wasPlaying=undefined
    if(failed){failed=false;fallback=false;music.src='exploration.mp3'}
    if(enabled)resume()
    else {playing=false;music.pause()}
