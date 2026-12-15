@@ -7,31 +7,39 @@
  const music=new Audio()
  music.preload='auto'
  music.loop=true
- music.volume=.22
- let enabled=true,away=document.hidden||!document.hasFocus(),fallback=false,failed=false
+ music.volume=.32
+ let enabled=true,away=document.hidden,fallback=false,failed=false,playing=false
  function sync(){
-   toggle.setAttribute('aria-pressed',String(enabled&&!failed))
-   toggle.title=failed?'Retry background music':!enabled||music.paused?'Play background music':'Pause background music'
+   const active=playing&&!music.paused&&!failed
+   toggle.setAttribute('aria-pressed',String(active))
+   toggle.dataset.pending=String(enabled&&!active)
+   toggle.title=failed?'Retry background music':active?'Pause background music':'Play background music'
    toggle.setAttribute('aria-label',toggle.title)
  }
  function startMusic(){
-   if(!enabled||away||document.hidden||failed||!music.paused)return
+   if(!enabled||away||document.hidden||failed||playing)return
    music.play().catch(sync)
-   sync()
  }
  function suspend(){
    away=true
+   playing=false
    music.pause()
    sync()
  }
  function resume(){
-   if(document.hidden||!document.hasFocus())return
+   if(document.hidden)return
    away=false
    startMusic()
  }
- music.addEventListener('playing',sync)
- music.addEventListener('pause',sync)
+ music.addEventListener('playing',()=>{
+   if(!enabled||away||document.hidden){music.pause();return}
+   playing=!music.paused
+   sync()
+ })
+ music.addEventListener('pause',()=>{if(music.paused)playing=false;sync()})
+ music.addEventListener('waiting',()=>{playing=false;sync()})
  music.addEventListener('error',()=>{
+   playing=false
    if(fallback){failed=true;sync();return}
    fallback=true
    music.src='exploration.ogg'
@@ -74,13 +82,19 @@
  }
  sync()
  toggle.onclick=()=>{
-   enabled=music.paused||failed
+   enabled=!playing||music.paused||failed
    if(failed){failed=false;fallback=false;music.src='exploration.mp3'}
    if(enabled)resume()
-   else music.pause()
+   else {playing=false;music.pause()}
    sync()
  }
  startMusic()
+ function unlock(event){
+   if(!toggle.contains(event.target)&&event.isTrusted&&enabled&&!playing)resume()
+ }
+ document.addEventListener('pointerdown',unlock,true)
+ document.addEventListener('pointerup',unlock,true)
+ document.addEventListener('touchend',unlock,{capture:true,passive:true})
  document.addEventListener('keydown',event=>{
    if(!event.repeat && event.target!==toggle && event.key!=='Escape')resume()
  })
