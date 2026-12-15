@@ -1,0 +1,36 @@
+.fura-demo{
+ --magic:#ffb5ea;--mist:#72caff45;--sky:#21142d;--grid:#bac6ff0e;
+ display:grid;grid-template-columns:1.12fr 1fr;align-items:center;position:relative;
+ isolation:isolate;overflow:hidden;border:1px solid var(--rim);border-radius:24px 6px;
+ margin-bottom:52px;padding:clamp(22px,3vw,48px);gap:16px;
+ background:radial-gradient(ellipse at 76% 57%,var(--mist),transparent 42%),linear-gradient(110deg,var(--wash),var(--sky) 70%)
+}
+[data-theme=light] .fura-demo{--magic:#93174b;--mist:#7ac8ff99;--sky:#f3e7ff;--grid:#71385c0d}
+.fura-demo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(110deg,transparent,#000 70%)}
+.fura-demo:after{content:"";position:absolute;inset:10px;border:1px solid var(--magic);clip-path:polygon(0 0,26px 0,26px 26px,0 26px,0 100%,100% 100%,100% calc(100% - 26px),calc(100% - 26px) calc(100% - 26px),calc(100% - 26px) 100%,0 100%);pointer-events:none}
+.fura-copy small{color:var(--magic);font:600 12px/1.5 monospace;letter-spacing:1px}
+#fura-title{font-size:clamp(26px,3.2vw,48px);margin:14px 0;color:var(--ink);text-shadow:0 0 24px var(--aura)}
+.fura-copy p{color:var(--muted);max-width:45ch;margin-bottom:24px}
+.fura-stage{position:relative;width:100%;aspect-ratio:1.35;display:grid;place-items:center;isolation:isolate;border-radius:20px}
+.fura-stage:before,.fura-stage:after{content:"";position:absolute;width:74%;height:15%;bottom:4%;border:1px solid #6bddff;border-radius:50%;box-shadow:0 0 16px #59caff77,inset 0 0 22px #52cfff66;z-index:-1}
+.fura-stage:after{width:58%;height:10%;bottom:6%;border-style:dashed;animation:furaPulse 2.4s ease-in-out infinite alternate}
+.fura-sheep{width:75%;transform:scaleX(-1);filter:drop-shadow(0 0 18px #76d9ff77);animation:furaFloat 4s ease-in-out infinite}
+.fura-star{position:absolute;width:19%;top:7%;right:3%;animation:furaFloat 3s -1s ease-in-out infinite;filter:drop-shadow(0 0 9px #70dcff)}
+.fura-stage span{position:absolute;left:8%;top:18%;color:var(--magic);text-shadow:0 0 10px currentColor;animation:furaPulse 1.6s ease-in-out infinite alternate}
+.fura-stage span:nth-of-type(2){left:92%;top:68%;animation-delay:-1s;font-size:24px}
+.fura-stage span:nth-of-type(3){left:3%;top:74%;animation-delay:-.5s}
+.fura-stage i{position:absolute;top:44%;left:44%;font-style:normal;color:var(--magic);text-shadow:0 0 8px #ff61ae;pointer-events:none}
+@keyframes furaFloat{50%{translate:0 -6%;rotate:3deg}}
+@keyframes furaPulse{from{opacity:.42;scale:.88}to{opacity:1;scale:1.08}}
+@media(max-width:720px){
+ .fura-demo{grid-template-columns:1fr;gap:6px;background:radial-gradient(ellipse at 50% 20%,var(--mist),transparent 44%),linear-gradient(var(--sky),var(--wash))}
+ .fura-stage{grid-row:1;max-width:300px;justify-self:center}
+ .fura-copy .primary{padding:12px 16px;gap:8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.fura-stage *,.fura-stage:after{animation:none}}
+.veta-story{background:var(--wash);color:var(--ink);border-left:3px solid var(--red);border-radius:8px}
+.veta-story p,#modalDesc{color:var(--muted);font-size:1rem;line-height:1.75;max-width:80ch;margin:0 auto 1em}
+#portfolioModal2D .veta-story h4{font-size:clamp(18px,2vw,23px);line-height:1.4;margin:0 auto 18px;max-width:56em}
+.fura-demo details{grid-column:1/-1;padding:14px 18px}
+.fura-demo summary{cursor:pointer;font-weight:600;line-height:1.55}
+.fura-demo details[open] summary{margin-bottom:16px}

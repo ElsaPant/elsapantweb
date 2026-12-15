@@ -1,0 +1,102 @@
+#about{padding-block:85px}
+#about #constellations{mask-image:none;z-index:2}
+#about .profile>div{min-width:0;position:relative;top:auto}
+.holo{
+ position:relative;isolation:isolate;padding:clamp(20px,2.4vw,36px);
+ --shape:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
+ background:linear-gradient(115deg,var(--red),var(--rim) 19%,var(--rim) 75%,var(--red));clip-path:var(--shape)
+}
+.holo:before,.holo:after{content:"";position:absolute;inset:1px;pointer-events:none;clip-path:var(--shape);z-index:-1}
+.holo:before{background:repeating-linear-gradient(transparent 0 3px,#ff48670a 3px 4px),radial-gradient(ellipse at 50% 108%,#ff204630,transparent 58%),var(--bg)}
+.holo:after{background:linear-gradient(transparent 44%,#ff40521c 49%,#ff63795c 50%,transparent 50.3%) 0 0/100% 220% no-repeat}
+.holo h3{font-size:clamp(24px,2.1vw,34px);text-shadow:0 0 16px var(--aura)}
+.holo .degrees{margin:24px 0 0;padding:0;list-style:none;counter-reset:degree}
+.holo .degrees li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--rim);margin:0;counter-increment:degree}
+.holo li:before{content:counter(degree,decimal-leading-zero);position:absolute;left:0;top:17px;font:700 14px monospace;color:var(--red);text-shadow:0 0 10px var(--aura)}
+.holo li:last-child{padding-bottom:0}
+#about .expertise dd:after{display:none}
+#about .expertise dd{margin:5px 0 17px}
+.flight-row dd span{display:block}
+.route{display:block;width:100%;height:40px;margin-top:3px;overflow:visible;color:var(--red);fill:none;stroke:currentColor}
+.nodes{fill:currentColor;stroke:none}
+.burn{stroke-width:1.55;stroke-dasharray:1;filter:drop-shadow(0 0 3px var(--aura))}
+.craft{offset-distance:100%;offset-anchor:0 0;offset-rotate:auto;filter:drop-shadow(0 0 3px var(--aura))}
+@media(prefers-reduced-motion:no-preference){
+ .holo.online:after{animation:project 13s linear infinite}
+ .holo.online :is(h3,p,li){animation:materialize .9s ease-out backwards}
+ .holo.online p{animation-delay:.15s}
+ .holo.online li:nth-child(1){animation-delay:.3s}
+ .holo.online li:nth-child(2){animation-delay:.45s}
+ .holo.online li:nth-child(3){animation-delay:.6s}
+ .flight-row.online{--run:var(--duration) cubic-bezier(.22,.14,.42,1) var(--delay) backwards}
+ .online .craft{animation:flyPath var(--run)}
+ .online.relaunch .craft{--delay:0ms}
+ .online .burn{animation:ignite var(--run)}
+ .flight-row.online :is(dt,dd span){animation:writePath var(--run)}
+
+ .flight-row.online.relaunch .craft{animation:refly var(--duration) cubic-bezier(.22,.14,.42,1)}
+ @keyframes refly{from{offset-distance:0%}}
+ @keyframes flyPath{from{offset-distance:0%}}
+ @keyframes ignite{from{stroke-dashoffset:1}}
+ @keyframes writePath{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes materialize{from{opacity:0;transform:translateY(12px);filter:blur(4px)}35%{opacity:.7;text-shadow:2px 0 var(--red)}45%{opacity:.45}to{opacity:1}}
+ @keyframes project{0%,10%{background-position:0 100%}63%,100%{background-position:0 0}}
+}
+@media(max-width:500px){#about .holo p{font-size:16px;text-align:left!important}.holo .degrees li{padding-left:30px}}
+
+#about .holo{padding-bottom:0;display:flex;flex-direction:column;transform:perspective(1200px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform .35s ease-out}
+.projection{width:100%;height:clamp(182px,17vw,242px);display:block;margin:auto auto 0;flex-shrink:0;pointer-events:none}
+#about .holo:before{background:repeating-linear-gradient(transparent 0 3px,#ff48670a 3px 4px),radial-gradient(ellipse 66% 30% at 50% 87%,#ff204625,transparent),var(--bg)}
+#about .degrees li{transition:padding-left .3s,color .3s}
+#about .degrees li:hover{color:var(--red);padding-left:50px}
+#about .degrees li:after{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:linear-gradient(90deg,var(--red),transparent);transform-origin:left;transform:scaleX(.12);transition:transform .5s}
+#about .degrees li:hover:after{transform:scaleX(1)}
+@media(min-width:901px){#about .profile{align-items:stretch}#about .profile>div:last-child{display:flex;flex-direction:column;align-items:flex-start}.expertise{display:flex;flex-direction:column;justify-content:space-around;flex:1;width:100%}}
+@media(prefers-reduced-motion:reduce){#about .holo{transform:none}}
+.craft,.engine-spark{offset-path:var(--flight-path);offset-anchor:0 0}
+.engine-spark{opacity:0;fill:var(--ink);stroke:none;filter:drop-shadow(0 0 2px var(--red))}
+@media(prefers-reduced-motion:no-preference){
+ .online .engine-spark{
+   animation:starWake var(--duration) cubic-bezier(.22,.14,.42,1) calc(var(--delay) + var(--lag)) both,starFlicker .55s ease-in-out var(--lag) infinite alternate;
+ }
+ .online.relaunch .engine-spark{animation-name:repeatWake,starFlicker;animation-delay:var(--lag),var(--lag)}
+ @keyframes starWake{
+   0%{offset-distance:0%;opacity:0}
+   9%,74%{opacity:var(--size)}
+   100%{offset-distance:100%;opacity:0}
+ }
+ @keyframes repeatWake{
+   0%{offset-distance:0%;opacity:0}
+   9%,74%{opacity:var(--size)}
+   100%{offset-distance:100%;opacity:0}
+ }
+ @keyframes starFlicker{from{transform:translate(-19px,0) scale(.38)}to{transform:translate(-19px,var(--drift)) scale(var(--size))}}
+}
+
+.flight-row.arrived .craft{animation-delay:0s}
+.flight-row.arrived .engine-spark{animation-delay:var(--lag),var(--lag)}
+
+/* Each original word remains in the layout throughout the scan. */
+body,body *{-webkit-hyphens:none;hyphens:none}
+#about .holo .scan-word{display:inline;position:relative;white-space:nowrap;color:inherit;font:inherit}
+@media(prefers-reduced-motion:no-preference){
+ .holo .scan-word.decoding{visibility:hidden}
+ .scan-word.decoding:before,.scan-word.decoding:after{
+   content:attr(data-copy) / "";position:absolute;inset:0;visibility:visible;pointer-events:none;
+   clip-path:inset(0 calc(100% - var(--typed)) 0 0)
+ }
+ .scan-word.decoding:after{
+   content:attr(data-code) / "";color:var(--red);text-shadow:0 0 5px var(--aura);
+   clip-path:inset(0 0 0 var(--typed));font-family:monospace;font-size:.86em
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .expertise dt{position:relative}
+ .flight-row.online dt:after{
+   content:attr(data-title) / "";position:absolute;inset:0;pointer-events:none;
+   color:var(--red);text-shadow:0 0 5px var(--red),0 0 12px var(--red);
+   mask:linear-gradient(110deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat;
+   animation:skillGlow 6.4s ease-in-out var(--sweep) infinite
+ }
+ @keyframes skillGlow{0%{mask-position:100% 0}42%,100%{mask-position:0 0}}
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="none">
+ <linearGradient id="red" x2="0" y2="1">
+  <stop stop-color="#ff7980"/><stop offset=".14" stop-color="#ff2946"/><stop offset="1" stop-color="#be0026"/>
+ </linearGradient>
+ <path fill="url(#red)" d="M0 100 Q25 92 50 100 T100 100 T150 100 T200 100 V200 H0Z"/>
+ <path stroke="#ffabb0" fill="none" d="M0 100 Q25 92 50 100 T100 100 T150 100 T200 100"/>
+</svg>

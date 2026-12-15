@@ -1,0 +1,64 @@
+@font-face{font-family:"Chakra Petch";src:url("../fonts/tech-ChakraPetch-Medium.ttf") format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url("../fonts/tech-ChakraPetch-Bold.ttf") format("truetype");font-weight:600 900;font-display:swap}
+body,body .form-control,body button,body small,body .kicker{font-family:"Chakra Petch",Arial,sans-serif}
+body,body .form-control{font-weight:500}
+body :is(h2,h3,h4,h5,h6,.works button),body .modal h3,body #links a,body .primary{
+ font-family:"Chakra Petch",Arial,sans-serif;
+ font-weight:700;letter-spacing:-.012em
+}
+body .heading h2{font-size:clamp(38px,4.7vw,74px);letter-spacing:-.035em}
+@media(max-width:740px){body .heading h2{font-size:min(9vw,48px)}}
+
+/* Chamfered control surfaces. Keep the glow outside the cut corners. */
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx)){
+ --cut:9px;
+ --panel:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+ isolation:isolate;border-color:transparent;border-radius:0;background:none;
+ box-shadow:none!important;
+ transition:filter .25s,transform .2s,color .2s;
+}
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx)):not(.position-absolute){position:relative}
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx))::before,
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx))::after{
+ content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;clip-path:var(--panel);
+ background:linear-gradient(125deg,var(--red),var(--rim) 36% 64%,var(--red))
+}
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx))::after{
+ inset:0;--cut:8px;background:var(--bg)
+}
+body :is(.primary,.modal .btn-primary,.game-actions button){
+ letter-spacing:.035em;filter:drop-shadow(0 3px 8px var(--aura))
+}
+body :is(.primary,.modal .btn-primary,.game-actions button)::before{background:linear-gradient(120deg,#ffb5bd,#ec2449 48%,#ff94a0)}
+body :is(.primary,.modal .btn-primary,.game-actions button)::after{
+ background:linear-gradient(112deg,transparent 32%,#ffffff50 48%,transparent 64%) 110% 0/350% 100% no-repeat,
+ repeating-linear-gradient(115deg,#ffffff9c 0 2px,transparent 2px 4px) right 5px top 4px/13px 5px no-repeat,
+ linear-gradient(115deg,#cf163a,#960825);
+}
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx)):is(:hover,:focus-visible){
+ box-shadow:none!important;filter:brightness(1.12) drop-shadow(0 0 8px var(--aura))
+}
+body :is(.primary,.modal .btn-primary,.game-actions button):is(:hover,:focus-visible)::after{animation:panelSweep .7s ease-out}
+@keyframes panelSweep{to{background-position:-10% 0,right 5px top 4px,center}}
+body :is(.primary,.modal .btn-primary,.game-actions button,:where(#theme,#sfx)):active{
+ transition-duration:0s;transform:scale(.97);
+ filter:brightness(1.28) drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 14px var(--aura))!important
+}
+@media(prefers-reduced-motion:reduce){
+ body :is(.primary,.modal .btn-primary,.game-actions button):is(:hover,:focus-visible)::after{animation:none}
+}
+
+body #theme,body #sfx{border-radius:0;border-color:transparent;position:relative}
+@media(prefers-reduced-motion:no-preference){
+ body :is(.primary,.modal .btn-primary,.game-actions button):hover{
+   animation:controlGlitch .32s steps(1,end) 1
+ }
+ @keyframes controlGlitch{
+   0%,32%{translate:1px 0;text-shadow:-2px 0 #57e9ff,2px 0 #ff607b}
+   15%{translate:-2px 1px;text-shadow:2px 0 #57e9ff}
+   46%,100%{translate:0;text-shadow:none}
+   64%{translate:-1px 0;text-shadow:1px 0 #57e9ff}
+ }
+}
+
+body .game-actions button:not(.primary),body .game-actions button:not(.primary):hover{color:white;background:transparent;border-color:transparent;border-radius:0}

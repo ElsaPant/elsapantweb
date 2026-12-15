@@ -1,0 +1,101 @@
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const bursts=new Set()
+ const toggle=document.querySelector('#sfx')
+ let audio,bus
+ // Exploration Theme by Cleyton Kauffman, CC0, https://opengameart.org/content/exploration-theme
+ const music=new Audio()
+ music.preload='none'
+ music.src='exploration.ogg'
+ music.loop=true
+ music.volume=.15
+ let enabled=true
+ function sync(){
+   const playing=enabled && !music.paused
+   toggle.setAttribute('aria-pressed',String(playing))
+   toggle.title=playing?'Pause background music':'Play background music'
+   if(!enabled && !music.paused)music.pause()
+ }
+ music.addEventListener('playing',sync)
+ music.addEventListener('pause',sync)
+ function startMusic(){
+   if(enabled && music.paused)music.play().catch(error=>{
+     if(error.name!=='AbortError' && error.name!=='NotAllowedError'){enabled=false;sync()}
+   })
+ }
+ function play(kind){
+   if(!window.AudioContext)return
+   if(!audio){
+     audio=new AudioContext()
+     bus=audio.createGain()
+     bus.gain.value=.038
+     bus.connect(audio.destination)
+     sync()
+   }
+   if(audio.state==='suspended')audio.resume().catch(()=>{})
+   function tone(from,to,delay,duration,level){
+     const t=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain()
+     osc.type='sine'
+     osc.frequency.setValueAtTime(from,t)
+     osc.frequency.exponentialRampToValueAtTime(to,t+duration)
+     gain.gain.setValueAtTime(0,t)
+     gain.gain.linearRampToValueAtTime(level,t+.004)
+     gain.gain.exponentialRampToValueAtTime(.001,t+duration)
+     osc.connect(gain).connect(bus)
+     osc.start(t);osc.stop(t+duration+.01)
+   }
+   tone(240,75,0,.085,.85)
+   tone(940,620,0,.055,.5)
+   if(kind==='action')tone(1175,1320,.035,.13,.36)
+   if(kind==='signal'){
+     tone(440,880,.025,.18,.55)
+     tone(1320,1320,.13,.22,.35)
+   }
+ }
+ sync()
+ toggle.onclick=()=>{
+   enabled=music.paused
+   sync();startMusic()
+ }
+ startMusic()
+ document.addEventListener('keydown',event=>{
+   if(!event.repeat && event.target!==toggle && event.key!=='Escape')startMusic()
+ })
+ document.addEventListener('click',event=>{
+   if(event.target.closest('input,textarea,[contenteditable="true"]'))return
+
+   if(toggle.contains(event.target))play('tap')
+   else{
+     startMusic()
+     const action=event.target.closest('button,a,summary,[onclick]')
+     play(action?.matches('.launch,.lander,.works button')?'signal':action?'action':'tap')
+   }
+   if(reduced.matches||!event.detail)return
+   if(bursts.size>=5){
+     const first=bursts.values().next().value
+     first.remove();bursts.delete(first)
+   }
+   const burst=document.createElement('div')
+   burst.className='click-stars'
+   burst.setAttribute('aria-hidden','true')
+   burst.style.left=event.clientX+'px'
+   burst.style.top=event.clientY+'px'
+   const phase=Math.random()*Math.PI
+   for(let i=0;i<9;i++){
+     const ray=document.createElement('span')
+     const angle=phase+2*Math.PI*i/9
+     const distance=38+Math.random()*48
+     ray.style.transform='rotate('+angle+'rad)'
+     const head=document.createElement('i')
+     head.style.setProperty('--diameter',(i%3===0?12:7)+'px')
+     ray.append(head);burst.append(ray)
+     head.animate([
+       {transform:'translateX(2px) scale(.25)',opacity:0},
+       {transform:'translateX('+distance*.55+'px) scale(1)',opacity:1,offset:.28},
+       {transform:'translateX('+distance+'px) scale(.15)',opacity:0}
+     ],{duration:480+Math.random()*300,easing:'ease-out',fill:'both'})
+   }
+   document.body.append(burst);bursts.add(burst)
+   setTimeout(()=>{burst.remove();bursts.delete(burst)},820)
+ },true)
+})()

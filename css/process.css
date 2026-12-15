@@ -1,0 +1,46 @@
+.arcade{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(125deg,var(--wash),var(--bg) 75%)}
+.arcade[hidden],.arcade [hidden]{display:none}
+.field{display:grid;place-items:center;background:radial-gradient(ellipse at 30% 65%,#62103066,transparent 65%),radial-gradient(#ffffff25 .8px,transparent 1px) 0 0/19px 19px,#100b12;padding:18px 0}
+.optics{width:min(100%,570px);aspect-ratio:7/6;position:relative;isolation:isolate}
+.optics svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.optics button{position:absolute;width:13.6%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#432633,#201722);border:1px solid #bc899766;border-radius:22%;box-shadow:0 6px 12px #0006}
+.optics button:before{content:"";position:absolute;inset:45% 7%;border-radius:10px;background:linear-gradient(#fff,#ffdabb 50%,#b47a61 60%);transform:rotate(var(--angle));transition:transform .23s;box-shadow:0 0 12px #ffc78599}
+.optics button:is(:hover,:focus-visible,.hint){outline:2px solid #ffcc8d;box-shadow:0 0 25px #ff8e4ba8}
+.optics .beam{filter:drop-shadow(0 0 5px #ff2147) drop-shadow(0 0 12px #ff2147)}
+.optics .current{stroke-dasharray:12 48;animation:travel 1.2s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-120}}
+.optics .lit{filter:drop-shadow(0 0 14px #ffb467)}
+.console{align-self:center;padding:clamp(22px,3vw,54px)}
+.console h3{font-size:clamp(24px,2.4vw,36px);margin:14px 0}
+.console p,.readout{font-size:16px;line-height:1.55}
+.readout{border-left:2px solid var(--red);padding-left:14px;margin:20px 0;min-height:50px}
+.readout b{display:block;color:var(--red)}
+.game-actions,.track{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.game-actions button{font-weight:bold;font-size:14px;min-height:44px}
+.track{margin:24px 0 14px;gap:8px;flex-wrap:nowrap}
+.track button{flex:1;padding:10px 0;border-radius:9px;border:1px solid var(--line);font-size:14px}
+.track button:disabled{opacity:.52}
+.track button.active{border-color:var(--red);color:var(--red);opacity:1}
+.track button:not(:disabled){background:var(--button);color:white}
+.bypass{color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#experience .steps{margin-top:32px}
+@media(max-width:850px){.arcade{grid-template-columns:1fr}.field{padding:0}.optics{max-width:440px}.console{padding:22px}.console p{font-size:15px}.track{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.optics .current{animation:none}}
+.arcade .advance:hover{transform:none}.optics .spark{position:absolute;width:5px;height:5px;background:#ffe4ae;box-shadow:0 0 9px #ff4058;border-radius:50%;pointer-events:none}
+
+[data-theme=light] .field{
+ background:radial-gradient(ellipse at 30% 65%,#ffb9ad55,transparent 65%),radial-gradient(#9b33442b .85px,transparent 1px) 0 0/19px 19px,#fff4eb;
+}
+[data-theme=light] .optics svg>rect{fill:#fffdf9a8;stroke:#dda5a6}
+[data-theme=light] .optics svg>circle{fill:#bf7c80}
+[data-theme=light] .optics button{background:linear-gradient(145deg,#fff,#ffe2db);border-color:#cf9293;box-shadow:0 4px 9px #78233822}
+[data-theme=light] .optics button:before{background:linear-gradient(#631e36,#ab4054 49%,#e89283 52%,#8c213b);box-shadow:0 0 5px #b52e4144}
+[data-theme=light] .optics button:is(:hover,:focus-visible,.hint){outline:2px solid #aa1737;box-shadow:0 0 16px #f6555e77}
+[data-theme=light] .optics .beam{filter:drop-shadow(0 0 5px #ff204780)}
+[data-theme=light] .optics .target{stroke:#97233c}
+[data-theme=light] .optics .target:not(.lit){fill:#fff1cd}
+[data-theme=light] .optics .target+path{fill:#ad1b39}
+
+[data-theme=light] .optics .beam polyline:first-child{stroke:#aa092e;stroke-width:11}
+[data-theme=light] .optics .beam polyline:nth-child(2){stroke:#ff4054;stroke-width:6}
+[data-theme=light] .optics .beam .current{stroke:#fff1cf;stroke-width:3}
