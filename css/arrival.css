@@ -1,0 +1,40 @@
+html:has(#arrival[open]){overflow:hidden}
+#arrival{margin:0;padding:0;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;color:#ff5265;background:radial-gradient(ellipse 52% 38% at 50% 70%,#63112788,transparent),radial-gradient(ellipse 68% 80% at 50% 50%,#240d17,#0e090d 85%);isolation:isolate}
+#arrival::backdrop{background:transparent}
+.arrival-logo{position:absolute;top:7%;width:100%;text-align:center;font:700 clamp(16px,2.4vh,28px) Unbounded,sans-serif;letter-spacing:.13em;color:#fff4ed}
+.descent{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:12/7;transform:translateX(-50%);overflow:visible}
+#arrival .arrival-btn{position:absolute;bottom:8%;left:50%;margin-left:-102px;width:204px;justify-content:center;text-transform:uppercase;letter-spacing:.18em;gap:22px;z-index:2}
+#arrival .arrival-btn:focus-visible{outline:1px solid #ff7b83;outline-offset:6px}
+#arrival .ship-body,.landing-wave,.exhaust,.impact{filter:drop-shadow(0 0 5px #ff204a)}
+#arrival .exhaust{transform-origin:0 70px}
+.landing-wave{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .orbit-dial{animation:orbital 18s linear infinite}
+ .landing-wave{animation:groundPulse 2.4s ease-out infinite}
+ .exhaust{animation:jet .24s ease infinite alternate}
+ .dustSky{animation:skyLight 3s ease-in-out infinite alternate}
+}
+@keyframes jet{to{transform:scaleY(.75)}}
+@keyframes orbital{to{transform:rotate(360deg)}}
+@keyframes groundPulse{to{transform:scale(2);opacity:0}}
+@keyframes skyLight{to{opacity:.55}}
+@media(max-aspect-ratio:4/5){
+ .descent{height:min(100%,190vw);top:50%;transform:translate(-50%,-50%)}
+ #arrival .guidance{transform:translateY(422px) scale(.68)}
+}
+@media(max-height:500px){#arrival .arrival-btn{padding:7px;bottom:4%}.arrival-logo{top:4%}}
+#arrival .arrival-logo{top:12%;font-size:clamp(23px,4.2vmin,54px)}
+@media(prefers-reduced-motion:no-preference){
+ .arrival-logo:before,.arrival-logo:after{content:attr(data-text) / "";position:absolute;inset:0;pointer-events:none;animation:logoCut 2.6s steps(1) infinite;text-shadow:3px 0 #ff2147}
+ .arrival-logo:after{animation-delay:-1.17s;text-shadow:-3px 0 #61ebff;translate:-2px 3px}
+ @keyframes logoCut{
+  0%,13%,45%,58%,100%{opacity:0}
+  4%,49%{opacity:1;clip-path:inset(21% 0 59%);transform:translateX(.13em)}
+  7%,52%{clip-path:inset(58% 0 19%);transform:translateX(-.11em)}
+  11%,55%{clip-path:inset(40% 0 48%);transform:translateX(.06em)}
+ }
+}
+.screen-break{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483647;background:repeating-linear-gradient(#ff305411 0 1px,transparent 1px 4px);animation:clearSignal .76s steps(8) forwards}
+.screen-break i{position:absolute;left:-10%;width:120%;background:linear-gradient(90deg,transparent 12%,#ff003533 12% 41%,transparent 41% 71%,#1eeaff18 71%);backdrop-filter:contrast(1.7) saturate(2);border-top:1px solid #ff47683d;animation:shiftBand .14s steps(3) infinite}
+@keyframes clearSignal{0%,43%{opacity:1}78%{opacity:.42}100%{opacity:0}}
+@keyframes shiftBand{to{transform:translate(var(--shift),12px) skewX(22deg)}}

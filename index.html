@@ -16,7 +16,44 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
 <link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
 <link rel="stylesheet" href="css/studio.css?v=sway2">
-<link rel="preload" href="fonts/Clean-780.ttf" as="font" type="font/ttf" crossorigin><script defer src="js/titles.js?v=hero3"></script><link rel="stylesheet" href="css/process.css?v=beam5"><script defer src="js/process.js"></script><link rel="stylesheet" href="css/finish.css?v=whole8"><link rel="stylesheet" href="css/fura.css?v=story"><script defer src="js/fura.js"></script><link rel="stylesheet" href="css/lunar.css?v=orbit10"><script defer src="js/lunar.js?v=orbit8"></script><script defer src="js/sparks.js?v=music9"></script><link rel="stylesheet" href="css/type.css?v=music8"><link rel="stylesheet" href="css/about.css?v=letters7"><script defer src="js/about.js?v=once8"></script></head><body>
+<link rel="preload" href="fonts/Clean-780.ttf" as="font" type="font/ttf" crossorigin><script defer src="js/titles.js?v=hero3"></script><link rel="stylesheet" href="css/process.css?v=beam5"><script defer src="js/process.js"></script><link rel="stylesheet" href="css/finish.css?v=whole8"><link rel="stylesheet" href="css/fura.css?v=story"><script defer src="js/fura.js"></script><link rel="stylesheet" href="css/lunar.css?v=orbit10"><script defer src="js/lunar.js?v=orbit8"></script><script defer src="js/sparks.js?v=music9"></script><link rel="stylesheet" href="css/type.css?v=music8"><link rel="stylesheet" href="css/about.css?v=letters7"><script defer src="js/about.js?v=once8"></script><link rel="stylesheet" href="css/arrival.css?v=flight"></head><body>
+<dialog id="arrival" aria-label="Enter the ELSΔ PΔNT portfolio">
+ <div class="arrival-logo" data-text="ELSΔ PΔNT">ELSΔ PΔNT</div>
+ <svg class="descent" viewBox="-600 0 1200 700" fill="none" stroke="currentColor" aria-hidden="true">
+ <defs>
+ <linearGradient id="lunarFade" x2="0" y2="1"><stop stop-color="#ff495d"/><stop offset="1" stop-color="#65031b" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fuel" x2="0" y2="1"><stop stop-color="#fff5ec"/><stop offset="1" stop-color="#ff172e" stop-opacity="0"/></linearGradient>
+ <g id="wing"><path d="M22 10 55 43 65 78 17 49Z" fill="#240911"/><path d="M38 26 48 67M65 78 23 33"/></g>
+ </defs>
+ <g class="dustSky" stroke="none" fill="currentColor"/>
+ <g class="gridMoon" stroke="url(#lunarFade)" stroke-width=".85"/>
+ <g transform="translate(0 516)">
+ <ellipse rx="120" ry="19" opacity=".4"/><ellipse rx="79" ry="13" stroke-width="2"/>
+ <ellipse class="landing-wave" rx="85" ry="14"/>
+ <path d="M-145 0h46M145 0h-46M0 -27v13M0 27v-13" stroke="#fff1e0"/>
+ </g>
+ <g class="guidance" transform="translate(0 422) scale(.78)">
+ <path d="M-238 -141v-29h29M238 -141v-29h-29M-238 141v29h29M238 141v29h-29" stroke-width="2" opacity=".7"/>
+ <path d="M-230 0H230M0 -180V225" opacity=".52" stroke-dasharray="3 7"/>
+ <circle r="136" stroke-dasharray="1 9"/><circle r="121" opacity=".38"/>
+ <circle class="orbit-dial" r="121" stroke-width="3" stroke-dasharray="66 314"/>
+ <g class="altitude"/>
+ <path d="M-205 -8l10 8 -10 8M205 -8l-10 8 10 8" stroke="#fff4e8"/>
+ </g>
+ <g transform="translate(0 438)"><g class="ship-drop"><g class="ship-body" stroke-width="2.1" stroke-linejoin="round">
+ <g class="exhaust" opacity="0" stroke="url(#fuel)" stroke-width="3"><path d="M-10 70 -5 134M10 70 5 134M0 71V160"/></g>
+ <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+ <path fill="#180b10" d="M0 -89 25 -17 20 39 10 55H-10L-20 39 -25 -17Z"/>
+ <path stroke-width="1.2" d="M0 -89 11 -17V39L0 55 -11 39V-17ZM-25 -17H25M-20 39H20M-14 -48H14"/>
+ <path d="M-4 -43H4L7 -25H-7Z" fill="#721028"/>
+ <path stroke="#fff6ec" stroke-width="3" d="M0 -5 10 16H-10Z"/>
+ <path fill="#6e1120" d="M-11 55H11L16 65H-16Z"/>
+ </g></g></g>
+ <g class="impact" transform="translate(0 516)"/>
+ </svg>
+ <button type="button" class="primary arrival-btn" autofocus>Take off <span aria-hidden="true">↑</span></button>
+</dialog>
+<script src="js/arrival.js?v=flight"></script>
 <header id="home"><div class="frame bar">
 <a class="brand" href="#home" target="_blank" rel="noopener noreferrer"><span class="delta-mark"><img src="img/logowebsite.png" alt=""></span>ELSΔ PΔNT</a>
 <nav id="links"><a href="#home" target="_blank" rel="noopener noreferrer">Home<span class="echo" aria-hidden="true">Home</span></a><a href="#portfolio" target="_blank" rel="noopener noreferrer">Work<span class="echo" aria-hidden="true">Work</span></a><a href="#about" target="_blank" rel="noopener noreferrer">About<span class="echo" aria-hidden="true">About</span></a><a href="#experience" target="_blank" rel="noopener noreferrer">Process<span class="echo" aria-hidden="true">Process</span></a><a href="#contact" target="_blank" rel="noopener noreferrer">Contact<span class="echo" aria-hidden="true">Contact</span></a></nav>
