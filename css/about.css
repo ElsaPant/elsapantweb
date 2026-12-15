@@ -16,7 +16,7 @@
 .holo li:last-child{padding-bottom:0}
 #about .expertise dd:after{display:none}
 #about .expertise dd{margin:5px 0 17px}
-.flight-row dd span{display:block}
+.flight-row dd>span{display:block}
 .route{display:block;width:100%;height:40px;margin-top:3px;overflow:visible;color:var(--red);fill:none;stroke:currentColor}
 .nodes{fill:currentColor;stroke:none}
 .burn{stroke-width:1.55;stroke-dasharray:1;filter:drop-shadow(0 0 3px var(--aura))}
@@ -32,7 +32,6 @@
  .online .craft{animation:flyPath var(--run)}
  .online.relaunch .craft{--delay:0ms}
  .online .burn{animation:ignite var(--run)}
- .flight-row.online :is(dt,dd span){animation:writePath var(--run)}
 
  .flight-row.online.relaunch .craft{animation:refly var(--duration) cubic-bezier(.22,.14,.42,1)}
  @keyframes refly{from{offset-distance:0%}}
@@ -100,3 +99,7 @@ body,body *{-webkit-hyphens:none;hyphens:none}
  }
  @keyframes skillGlow{0%{mask-position:100% 0}42%,100%{mask-position:0 0}}
 }
+
+.expertise .reading dt:after{display:none}
+.expertise .encoded{position:relative;color:transparent}
+.expertise .encoded:before{content:attr(data-code) / "";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--red);font:600 .72em monospace;text-shadow:0 0 7px var(--aura)}

@@ -6,6 +6,7 @@
  // Exploration Theme by Cleyton Kauffman, CC0, https://opengameart.org/content/exploration-theme
  const music=new Audio()
  music.preload='auto'
+ music.autoplay=!document.hidden
  music.loop=true
  music.volume=.32
  let enabled=true,away=document.hidden,fallback=false,failed=false,playing=false
@@ -15,9 +16,14 @@
  }
  function startMusic(){
    if(!enabled||away||document.hidden||failed||playing)return
-   music.play().catch(sync)
+   music.play().catch(error=>{
+     if(error.name==='NotAllowedError'&&enabled&&!playing){
+       toggle.title='Music enabled. Your browser requires interaction before playback.'
+     }
+   })
  }
  function suspend(){
+   music.autoplay=false
    away=true
    playing=false
    music.pause()
@@ -80,6 +86,7 @@
  sync()
  toggle.onclick=()=>{
    enabled=!enabled
+   music.autoplay=enabled&&!document.hidden
    if(enabled&&failed){failed=false;fallback=false;music.src='exploration.mp3'}
    if(enabled)resume()
    else {playing=false;music.pause()}
