@@ -5,24 +5,44 @@
  let audio,bus
  // Exploration Theme by Cleyton Kauffman, CC0, https://opengameart.org/content/exploration-theme
  const music=new Audio()
- music.preload='none'
- music.src='exploration.ogg'
+ music.preload='auto'
  music.loop=true
- music.volume=.15
- let enabled=true
+ music.volume=.22
+ let enabled=true,away=document.hidden||!document.hasFocus(),fallback=false,failed=false
  function sync(){
-   const playing=enabled && !music.paused
-   toggle.setAttribute('aria-pressed',String(playing))
-   toggle.title=playing?'Pause background music':'Play background music'
-   if(!enabled && !music.paused)music.pause()
+   toggle.setAttribute('aria-pressed',String(enabled&&!failed))
+   toggle.title=failed?'Retry background music':!enabled||music.paused?'Play background music':'Pause background music'
+   toggle.setAttribute('aria-label',toggle.title)
+ }
+ function startMusic(){
+   if(!enabled||away||document.hidden||failed||!music.paused)return
+   music.play().catch(sync)
+   sync()
+ }
+ function suspend(){
+   away=true
+   music.pause()
+   sync()
+ }
+ function resume(){
+   if(document.hidden||!document.hasFocus())return
+   away=false
+   startMusic()
  }
  music.addEventListener('playing',sync)
  music.addEventListener('pause',sync)
- function startMusic(){
-   if(enabled && music.paused)music.play().catch(error=>{
-     if(error.name!=='AbortError' && error.name!=='NotAllowedError'){enabled=false;sync()}
-   })
- }
+ music.addEventListener('error',()=>{
+   if(fallback){failed=true;sync();return}
+   fallback=true
+   music.src='exploration.ogg'
+   startMusic()
+ })
+ music.src='exploration.mp3'
+ window.addEventListener('blur',suspend)
+ window.addEventListener('focus',resume)
+ window.addEventListener('pagehide',suspend)
+ window.addEventListener('pageshow',resume)
+ document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
  function play(kind){
    if(!window.AudioContext)return
    if(!audio){
@@ -54,19 +74,22 @@
  }
  sync()
  toggle.onclick=()=>{
-   enabled=music.paused
-   sync();startMusic()
+   enabled=music.paused||failed
+   if(failed){failed=false;fallback=false;music.src='exploration.mp3'}
+   if(enabled)resume()
+   else music.pause()
+   sync()
  }
  startMusic()
  document.addEventListener('keydown',event=>{
-   if(!event.repeat && event.target!==toggle && event.key!=='Escape')startMusic()
+   if(!event.repeat && event.target!==toggle && event.key!=='Escape')resume()
  })
  document.addEventListener('click',event=>{
+   if(!toggle.contains(event.target))resume()
    if(event.target.closest('input,textarea,[contenteditable="true"]'))return
 
    if(toggle.contains(event.target))play('tap')
    else{
-     startMusic()
      const action=event.target.closest('button,a,summary,[onclick]')
      play(action?.matches('.launch,.lander,.works button')?'signal':action?'action':'tap')
    }
