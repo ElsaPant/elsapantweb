@@ -10,11 +10,8 @@
  music.volume=.32
  let enabled=true,away=document.hidden,fallback=false,failed=false,playing=false
  function sync(){
-   const active=playing&&!music.paused&&!failed
-   toggle.setAttribute('aria-pressed',String(active))
-   toggle.dataset.pending=String(enabled&&!active)
-   toggle.title=failed?'Retry background music':active?'Pause background music':'Play background music'
-   toggle.setAttribute('aria-label',toggle.title)
+   toggle.setAttribute('aria-pressed',String(enabled))
+   toggle.title=enabled?'Turn off background music':'Turn on background music'
  }
  function startMusic(){
    if(!enabled||away||document.hidden||failed||playing)return
@@ -81,13 +78,9 @@
    }
  }
  sync()
- let wasPlaying
- toggle.addEventListener('pointerdown',()=>{wasPlaying=playing&&!music.paused})
- toggle.addEventListener('pointercancel',()=>{wasPlaying=undefined})
- toggle.onclick=event=>{
-   enabled=failed||!(event.detail && wasPlaying!==undefined ? wasPlaying : playing&&!music.paused)
-   wasPlaying=undefined
-   if(failed){failed=false;fallback=false;music.src='exploration.mp3'}
+ toggle.onclick=()=>{
+   enabled=!enabled
+   if(enabled&&failed){failed=false;fallback=false;music.src='exploration.mp3'}
    if(enabled)resume()
    else {playing=false;music.pause()}
    sync()

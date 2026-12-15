@@ -62,7 +62,3 @@ body #theme,body #sfx{border-radius:0;border-color:transparent;position:relative
 }
 
 body .game-actions button:not(.primary),body .game-actions button:not(.primary):hover{color:white;background:transparent;border-color:transparent;border-radius:0}
-#sfx .music-start,#sfx[data-pending=true] .mute-line{display:none}
-#sfx[data-pending=true]{color:var(--red)}
-#sfx[data-pending=true] .music-start{display:block}
-#sfx[data-pending=true] path:first-child{opacity:.82;transform:scale(.75);transform-origin:0 6px}
