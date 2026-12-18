@@ -95,7 +95,7 @@ body :is(button,a):focus-visible{outline:2px solid var(--red);outline-offset:3px
  }
 }
 .delta-mark{display:inline-grid;position:relative}
-.delta-mark::after{content:"";position:absolute;inset:0;mask:url(../img/logowebsite.png) center/contain no-repeat;background:linear-gradient(112deg,transparent 37%,#ffb8bf 46%,white 50%,#ff9199 54%,transparent 63%) 110% 50%/350% 100% no-repeat}
+.delta-mark::after{content:"";position:absolute;inset:0;mask:url(../img/logowebsite.webp) center/contain no-repeat;background:linear-gradient(112deg,transparent 37%,#ffb8bf 46%,white 50%,#ff9199 54%,transparent 63%) 110% 50%/350% 100% no-repeat}
 @media(prefers-reduced-motion:no-preference){
  .delta-mark::after{animation:deltaFlash 3.8s ease-in-out infinite}
  .delta-mark{animation:deltaHalo 3.8s ease-in-out infinite}

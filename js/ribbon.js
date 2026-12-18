@@ -1,7 +1,10 @@
 (()=>{
  const canvas=document.querySelector('#ribbon'),ctx=canvas.getContext('2d')
- canvas.width=canvas.height=1200
- ctx.setTransform(120,0,0,120,600,600)
+ const mobile=matchMedia('(max-width: 760px), (pointer: coarse)').matches
+ const count=mobile?216:520, sides=mobile?32:76
+ const size=mobile?800:1200
+ canvas.width=canvas.height=size
+ ctx.setTransform(size/10,0,0,size/10,size/2,size/2)
  const {sin,cos,PI}=Math
  // Two laps with three half-twists per lap join both strands into one loop.
  const vertices=[[0,-3.85],[3.82,2.77],[-3.82,2.77]]
@@ -22,11 +25,11 @@
    return [x+dy*offset,y-dx*offset,.67*sin(twist)]
  }
  const segments=[]
- for(let i=0;i<520;i++){
-   const t=i*2*PI/520,[x,y,z]=point(t),[a,b,c]=point(t+.001)
+ for(let i=0;i<count;i++){
+   const t=i*2*PI/count,[x,y,z]=point(t),[a,b,c]=point(t+.001)
    const d=Math.hypot(a-x,b-y,c-z),u=(a-x)/d,v=(b-y)/d,w=(c-z)/d,r=Math.hypot(u,v)
-   segments.push(Array.from({length:76},(_,j)=>{
-     const f=j*PI*2/76+t*3, s=cos(f)*.42,h=sin(f)*.42
+   segments.push(Array.from({length:sides},(_,j)=>{
+     const f=j*PI*2/sides+t*3, s=cos(f)*.42,h=sin(f)*.42
      return [x+(-s*v-h*u*w)/r,y+(s*u-h*v*w)/r,z+h*r]
    }))
  }
@@ -37,35 +40,47 @@
      return [x*cos(angle)-h*sin(angle),x*sin(angle)+h*cos(angle),z*cos(tilt)+y*sin(tilt)]
    }))
    ctx.clearRect(-5,-5,10,10)
-   const order=lines.map((row,i)=>i).sort((a,b)=>lines[a][0][2]+lines[a][38][2]-lines[b][0][2]-lines[b][38][2])
+   const order=lines.map((row,i)=>i).sort((a,b)=>lines[a][0][2]+lines[a][sides/2][2]-lines[b][0][2]-lines[b][sides/2][2])
    for(const i of order){
      const row=lines[i],next=lines[(i+1)%lines.length]
      let left=0,right=0
-     for(let j=1;j<76;j++){
+     for(let j=1;j<sides;j++){
        if(row[j][2]>row[right][2])right=j
        if(row[j][2]<row[left][2])left=j
      }
-     const start=(right+57)%76,end=(right+19)%76
+     const start=(right+3*sides/4)%sides,end=(right+sides/4)%sides
      ctx.beginPath()
-     for(let j=0;j<=38;j++)ctx.lineTo(...row[(start+j)%76])
-     for(let j=38;j>=0;j--)ctx.lineTo(...next[(start+j)%76])
+     for(let j=0;j<=sides/2;j++)ctx.lineTo(...row[(start+j)%sides])
+     for(let j=sides/2;j>=0;j--)ctx.lineTo(...next[(start+j)%sides])
      ctx.closePath()
-     ctx.lineWidth=.024
+     ctx.lineWidth=12.48/count
      ctx.fillStyle=ctx.strokeStyle='#470518'
      ctx.fill();ctx.stroke()
-     for(let k=0;k<=38;k++){
-       const j=(start+k)%76,[x,y,z]=row[j]
-       const shine=Math.pow(.5+.5*cos(k*.24+i*6*PI/520-time*.00055),4)
+     for(let k=0;k<=sides/2;k++){
+       const j=(start+k)%sides,[x,y,z]=row[j]
+       const shine=Math.pow(.5+.5*cos(k*(18.24/sides)+i*6*PI/count-time*.00055),4)
        ctx.strokeStyle='hsl('+(350+shine*12)+' 94% '+(32+z*9+shine*27)+'%)'
-       ctx.lineWidth=.015
+       ctx.lineWidth=1.14/sides
        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...next[j]);ctx.stroke()
      }
    }
  }
- let last=-100
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const gate=document.querySelector('#arrival')
+ let last=-Infinity,visible=false,raf
  function frame(t){
-   if(t-last>48 && canvas.getBoundingClientRect().bottom>0){draw(t*1.25);last=t}
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)
+   if(t-last>48){draw(t*1.25);last=t}
+   if(!motion.matches)raf=requestAnimationFrame(frame)
  }
- frame(0)
+ function sync(){
+   cancelAnimationFrame(raf)
+   if(visible&&!document.hidden&&!gate?.open)raf=requestAnimationFrame(frame)
+ }
+ gate?.addEventListener('close',sync)
+ document.addEventListener('visibilitychange',sync)
+ motion.addEventListener('change',sync)
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting
+   sync()
+ }).observe(canvas)
 })()

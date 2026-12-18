@@ -5,8 +5,8 @@
  let audio,bus
  // Exploration Theme by Cleyton Kauffman, CC0, https://opengameart.org/content/exploration-theme
  const music=new Audio()
- music.preload='auto'
- music.autoplay=!document.hidden
+ music.preload='none'
+ music.autoplay=false
  music.loop=true
  music.volume=.32
  let enabled=true,away=document.hidden,fallback=false,failed=false,playing=false
@@ -15,7 +15,7 @@
    toggle.title=enabled?'Turn off background music':'Turn on background music'
  }
  function startMusic(){
-   if(!enabled||away||document.hidden||failed||playing)return
+   if(!music.src||!enabled||away||document.hidden||failed||playing)return
    music.play().catch(error=>{
      if(error.name==='NotAllowedError'&&enabled&&!playing){
        toggle.title='Music enabled. Your browser requires interaction before playback.'
@@ -48,7 +48,13 @@
    music.src='exploration.ogg'
    startMusic()
  })
- music.src='exploration.mp3'
+ // Wait for a user gesture before fetching the soundtrack.
+ function loadMusic(){
+   if(!music.src)music.src='exploration.mp3'
+ }
+ for(const type of ['pointerdown','keydown','click']){
+   document.addEventListener(type,loadMusic,{once:true,capture:true})
+ }
  window.addEventListener('blur',suspend)
  window.addEventListener('focus',resume)
  window.addEventListener('pagehide',suspend)
