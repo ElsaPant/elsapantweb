@@ -44,39 +44,6 @@
      svg.insertBefore(star,rocket)
    }
    svg.dataset.altitudes=['616235416','524613524','362514631','624153625','351624513'][i]
-   rocket.addEventListener('animationstart',event=>{
-     if(event.animationName!=='flyPath'||row.dataset.decoded)return
-     row.dataset.decoded='true'
-     const originals=[dt,text].map(el=>el.textContent)
-     const groups=[dt,text].map((el,k)=>{
-       const letters=Array.from(originals[k],ch=>{
-         if(ch===' ')return ch
-         const glyph=document.createElement('span')
-         glyph.className='encoded'
-         glyph.textContent=ch
-         return glyph
-       })
-       el.replaceChildren(...letters)
-       return letters
-     })
-     row.classList.add('reading')
-     const start=performance.now()
-     const timer=setInterval(()=>{
-       const t=(performance.now()-start)/(duration*1000)
-       groups.forEach((letters,k)=>letters.forEach((letter,j)=>{
-         if(typeof letter==='string'||!letter.className)return
-         if(t>.06+k*.04+.79*j/letters.length){
-           letter.className=''
-           letter.removeAttribute('data-code')
-         }else letter.dataset.code='01Δ7F3X90E'[Math.floor(Math.random()*10)]
-       }))
-       if(t>=.91||matchMedia('(prefers-reduced-motion: reduce)').matches){
-         clearInterval(timer)
-         dt.textContent=originals[0];text.textContent=originals[1]
-         row.classList.remove('reading')
-       }
-     },74)
-   })
    let ready=false
    rocket.addEventListener('animationend',e=>{
      if(e.animationName==='flyPath'||e.animationName==='refly'){

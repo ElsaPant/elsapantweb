@@ -99,7 +99,3 @@ body,body *{-webkit-hyphens:none;hyphens:none}
  }
  @keyframes skillGlow{0%{mask-position:100% 0}42%,100%{mask-position:0 0}}
 }
-
-.expertise .reading dt:after{display:none}
-.expertise .encoded{position:relative;color:transparent}
-.expertise .encoded:before{content:attr(data-code) / "";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--red);font:600 .72em monospace;text-shadow:0 0 7px var(--aura)}
