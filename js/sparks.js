@@ -104,7 +104,7 @@
  }
  startMusic()
  function unlock(event){
-   if(event.target.closest('#projects button[aria-controls],#veta-file,#veria-file'))prepareAudio()
+   if(event.target.closest('#projects button[aria-controls],#veta-file,#veria-file,#prometheus-file,#brand-file,#art-view'))prepareAudio()
    if(!toggle.contains(event.target)&&event.isTrusted&&enabled&&!playing)resume()
  }
  document.addEventListener('pointerdown',unlock,true)
@@ -117,7 +117,7 @@
    if(!toggle.contains(event.target))resume()
    if(event.target.closest('input,textarea,[contenteditable="true"]'))return
 
-   const project=!!event.target.closest('#projects button[aria-controls],#veta-file,#veria-file')
+   const project=!!event.target.closest('#projects button[aria-controls],#veta-file,#veria-file,#prometheus-file,#brand-file,#art-view')
    if(toggle.contains(event.target))play('tap')
    else{
      const action=event.target.closest('button,a,summary,[onclick]')
