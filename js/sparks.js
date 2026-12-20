@@ -60,7 +60,7 @@
  window.addEventListener('pagehide',suspend)
  window.addEventListener('pageshow',resume)
  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
- function play(kind){
+ function prepareAudio(){
    if(!window.AudioContext)return
    if(!audio){
      audio=new AudioContext()
@@ -70,13 +70,17 @@
      sync()
    }
    if(audio.state==='suspended')audio.resume().catch(()=>{})
+ }
+ function play(kind,project=false){
+   prepareAudio()
+   if(!audio)return
    function tone(from,to,delay,duration,level){
      const t=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain()
      osc.type='sine'
      osc.frequency.setValueAtTime(from,t)
      osc.frequency.exponentialRampToValueAtTime(to,t+duration)
      gain.gain.setValueAtTime(0,t)
-     gain.gain.linearRampToValueAtTime(level,t+.004)
+     gain.gain.linearRampToValueAtTime(project?level*2.6:level,t+.004)
      gain.gain.exponentialRampToValueAtTime(.001,t+duration)
      osc.connect(gain).connect(bus)
      osc.start(t);osc.stop(t+duration+.01)
@@ -100,6 +104,7 @@
  }
  startMusic()
  function unlock(event){
+   if(event.target.closest('#projects button[aria-controls],#veta-file,#veria-file'))prepareAudio()
    if(!toggle.contains(event.target)&&event.isTrusted&&enabled&&!playing)resume()
  }
  document.addEventListener('pointerdown',unlock,true)
@@ -112,10 +117,11 @@
    if(!toggle.contains(event.target))resume()
    if(event.target.closest('input,textarea,[contenteditable="true"]'))return
 
+   const project=!!event.target.closest('#projects button[aria-controls],#veta-file,#veria-file')
    if(toggle.contains(event.target))play('tap')
    else{
      const action=event.target.closest('button,a,summary,[onclick]')
-     play(action?.matches('.launch,.lander,.works button')?'signal':action?'action':'tap')
+     play(action?.matches('.launch,.lander,#projects button[aria-controls]')?'signal':action||project?'action':'tap',project)
    }
    if(reduced.matches||!event.detail)return
    if(bursts.size>=5){
@@ -142,7 +148,18 @@
        {transform:'translateX('+distance+'px) scale(.15)',opacity:0}
      ],{duration:480+Math.random()*300,easing:'ease-out',fill:'both'})
    }
-   document.body.append(burst);bursts.add(burst)
+   bursts.add(burst)
+   // Let the click open or close its dialog before choosing the top layer.
+   requestAnimationFrame(()=>{
+     if(!bursts.has(burst))return
+     const panel=document.querySelector('dialog[open]')
+     if(project && burst.showPopover){
+       burst.setAttribute('popover','manual')
+       burst.style.cssText+=';margin:0;padding:0;border:0;background:transparent;overflow:visible;right:auto;bottom:auto'
+       document.body.append(burst)
+       burst.showPopover()
+     }else (panel||document.body).append(burst)
+   })
    setTimeout(()=>{burst.remove();bursts.delete(burst)},820)
  },true)
 })()
