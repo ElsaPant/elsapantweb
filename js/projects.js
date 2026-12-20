@@ -22,7 +22,7 @@
    full.onload=()=>{if(viewer.open&&group[index]===item)pic.src=full.src}
    full.src=item.dataset.original
  }
- document.querySelectorAll('.brand-grid').forEach(grid=>{
+ document.querySelectorAll('.brand-grid,.model-grid').forEach(grid=>{
    const items=[...grid.children]
    items.forEach((item,i)=>item.onclick=()=>{group=items;show(i)})
  })
