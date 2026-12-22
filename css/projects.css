@@ -88,7 +88,6 @@ body :is(#veta-file,#veria-file,#prometheus-file,#brand-file,#games-file,#models
  .file-info strong{font-size:clamp(30px,8vw,40px)}
 }
 
-@media(min-width:701px){#brand-folder{grid-column:2}}
 #brand-folder .front{object-position:center 12%}
 .brand-set{padding:clamp(20px,4vw,46px)}
 .brand-set+.brand-set{border-top:1px solid var(--line)}
