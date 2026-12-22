@@ -164,3 +164,10 @@ footer.frame>a{justify-self:end}
  #art-view[open]>img{animation:artZoom .3s ease-out}
  @keyframes artZoom{from{transform:scale(.92);opacity:.2}}
 }
+
+@media (min-width:1024px){
+  #projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #projects .file-icon{width:min(18vw,244px)}
+  #projects .file-info strong{font-size:clamp(28px,2.7vw,40px)}
+  #games-folder .file-info strong{font-size:clamp(23px,2.2vw,32px)}
+}
